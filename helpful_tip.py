@@ -1,4 +1,10 @@
 from jinja2 import Environment
+
+# “So, Environment is a class from the Jinja2 library. It’s basically the engine that knows how to read the Jinja2 language. 
+# We need it to actually use the lower and upper filters. 
+# For example, Environment reads the | lower filter and understands that it has to make all the letters lowercase. 
+# It also handles the {% if %}…{% endif %} condition rules and keeps the format the way we want it—including line breaks.”
+
 CONFIG_TEMPLATE = """
 you name {{ name | lower }}\ndescription {{ description | upper }}\nvolume {% if x == "y" %}z {% elif x == "w" %}}k {% elif x == "i" %}}o
 {% else %}sss {% endif %}\nendteplate
