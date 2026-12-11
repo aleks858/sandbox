@@ -19,6 +19,12 @@ you name {{ name | lower }}\ndescription {{ description | upper }}\nvolume {% if
 env = Enviroment(
     keep_trailling_newline=True
 )
+
+# Create an Environment object and set the keep_trailing_newline parameter to True.
+# Where “env=” is the created object that will be saved in a variable named “env”. 
+# “Keep_trailing_newline” is a parameter of the Environment class that is needed to preserve line breaks 
+# so that the final config doesn’t get merged together. “=True” is for the turn on.
+
 OUTPUT_FILE = "helpful_tip.txt"
 def generate_config(name, description, x):
     template = env.from_string(CONFIG_TEMPLATE)
