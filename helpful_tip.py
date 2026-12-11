@@ -6,9 +6,16 @@ from jinja2 import Environment
 # It also handles the {% if %}…{% endif %} condition rules and keeps the format the way we want it—including line breaks.”
 
 CONFIG_TEMPLATE = """
-you name {{ name | lower }}\ndescription {{ description | upper }}\nvolume {% if x == "y" %}z {% elif x == "w" %}}k {% elif x == "i" %}}o
-{% else %}sss {% endif %}\nendteplate
+you name {{ name | lower }}\ndescription {{ description | upper }}\nvolume {% if x == "y" %}z {% elif x == "w" %}k {% elif x == "i" %}}o
+{% else %}sss {% endif %}\nduplex auto
 """
+# So, CONFIG_TEMPLATE is a Python variable that holds a Jinja2 template. 
+# Inside it, {{ ... }} marks the spots where actual values will be inserted,
+# while {% ... %} defines the control logic—like conditions and loops—to shape the final output. 
+# Filters such as | lower and | upper let us transform the data right in the template, for example, 
+# converting text to lowercase or uppercase before it appears in the generated config. 
+
+
 env = Enviroment(
     keep_trailling_newline=True
 )
