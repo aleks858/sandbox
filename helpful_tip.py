@@ -6,7 +6,7 @@ from jinja2 import Environment
 # It also handles the {% if %}…{% endif %} condition rules and keeps the format the way we want it—including line breaks.”
 
 CONFIG_TEMPLATE = """
-you name {{ name | lower }}\ndescription {{ description | upper }}\nvolume {% if x == "y" %}z {% elif x == "w" %}k {% elif x == "i" %}}o
+you name {{ name | lower }}\ndescription {{ description | upper }}\nvolume {% if x == "y" %}z {% elif x == "w" %}k {% elif x == "i" %}o
 {% else %}sss {% endif %}\nduplex auto
 """
 # So, CONFIG_TEMPLATE is a Python variable that holds a Jinja2 template. 
@@ -26,6 +26,11 @@ env = Enviroment(
 # so that the final config doesn’t get merged together. “=True” is for the turn on.
 
 OUTPUT_FILE = "helpful_tip.txt"
+
+# This line creates a variable named OUTPUT_FILE and stores the text "helpful_tip.txt" in it.
+# This way, the filename is defined in one place, and if you need to change it, 
+# you don't have to search the entire code for the string "helpful_tip.txt"
+
 def generate_config(name, description, x):
     template = env.from_string(CONFIG_TEMPLATE)
     return template.render(name=name, description=description, x=x
